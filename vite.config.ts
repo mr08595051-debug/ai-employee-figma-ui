@@ -7,8 +7,8 @@ import siteConfiguration from './.figma/make/site.json'
 
 
 // Vite config - https://vitejs.dev/config/
-export default defineConfig(({ mode }) => {
-  // Always deploy preview mode - mode === 'development' for cached preview builds.
+export default defineConfig({ mode }) => {
+  // Always deploy preview mode - `mode === 'development'` for cached preview builds.
   const isDevServer = mode === 'development';
   const emitSourcemaps = isDevServer;
 
@@ -17,7 +17,8 @@ export default defineConfig(({ mode }) => {
     build: {
       sourcemap: emitSourcemaps ? 'inline' : false,
       minify: !emitSourcemaps,
-      rollupOptions: },
+      rollupOptions: {},
+    },
     plugins: [
 react(),
       tailwindcss(),
