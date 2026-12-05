@@ -7,7 +7,7 @@ import siteConfiguration from './.figma/make/site.json'
 
 
 // Vite config - https://vitejs.dev/config/
-export default defineConfig({ mode }) => {
+export default defineConfig(({ mode }) => {
   // Always deploy preview mode - `mode === 'development'` for cached preview builds.
   const isDevServer = mode === 'development';
   const emitSourcemaps = isDevServer;
