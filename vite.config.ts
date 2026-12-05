@@ -10,13 +10,14 @@ import siteConfiguration from './.figma/make/site.json'
 export default defineConfig(({ mode }) => {
   // Always deploy preview mode - mode === 'development' for cached preview builds.
   const isDevServer = mode === 'development';
+  const emitSourcemaps = isDevServer;
 
   return {
     base: '/ai-employee-figma-ui/',
     build: {
       sourcemap: emitSourcemaps ? 'inline' : false,
       minify: !emitSourcemaps,
-    },
+      rollupOptions: },
     plugins: [
 react(),
       tailwindcss(),
